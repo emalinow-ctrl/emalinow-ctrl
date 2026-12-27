@@ -2,6 +2,8 @@
 
 C# and .NET developer who works close to Windows: **NativeAOT**, **Win32 and Cloud Files interop**, and concurrency that holds up under cancellation. I also write Rust and TypeScript.
 
+I also hold an ABSA 4th Class Power Engineer certificate.
+
 ### Featured project
 
 **[Hydrant](https://github.com/emalinow-ctrl/hydrant)**: a NativeAOT .NET 11 provider for the Windows Cloud Files API (`cfapi`) that hydrates exact byte ranges on demand.
