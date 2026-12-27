@@ -2,7 +2,7 @@
 
 C# and .NET developer who works close to Windows: **NativeAOT**, **Win32 and Cloud Files interop**, and concurrency that holds up under cancellation. I also write Rust and TypeScript.
 
-I also hold an ABSA 4th Class Power Engineer certificate.
+Certified ABSA 4th Class Power Engineer.
 
 ### Featured project
 
