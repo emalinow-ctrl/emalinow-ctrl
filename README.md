@@ -13,7 +13,7 @@ No Electron, no WebView2 wrappers, no speculative registry tweaks—just direct 
 
 ### Open-Source Contributions
 
-- **`dotnet/runtime`** — Single-pass UTF-16 to UTF-8 encoding (`Ascii.FromUtf16` + `Utf8.FromUtf16`) for `System.Formats.Cbor.CborWriter.WriteTextString` targeting [`dotnet/runtime#139333`](https://github.com/dotnet/runtime/issues/139333) ([branch `cbor-writetextstring-single-pass`](https://github.com/emalinow-ctrl/runtime/tree/cbor-writetextstring-single-pass)).
+- **`dotnet/runtime`** — Single-pass UTF-16 to UTF-8 encoding (`Ascii.FromUtf16` + `Utf8.FromUtf16`) for `System.Formats.Cbor.CborWriter.WriteTextString` targeting [`dotnet/runtime#139333`](https://github.com/dotnet/runtime/issues/139333) ([PR #139925](https://github.com/dotnet/runtime/pull/139925)).
   - **1.85× faster** short ASCII keys (`18.05 ns → 9.76 ns`), **1.21× faster** 10-field CBOR object maps (`417.64 ns → 346.40 ns`), **1.27× faster** non-ASCII strings without header shift, **2,688 / 2,688** tests passing
 - **`OpenMouse-Project/Desktop` & `keyboard-protocol`** — Logitech composite HID receiver fixes, onboard DPI stage writes, and PRO X TKL keyboard protocol support.
 
