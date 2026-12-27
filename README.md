@@ -23,4 +23,4 @@ C# and .NET developer who works close to Windows: **NativeAOT**, **Win32 and Clo
 
 ---
 
-Open to junior and intermediate .NET, Windows and systems roles. Reach out through GitHub.
+Open to junior and intermediate .NET, Windows and systems roles, remote or in New York. Reach out through GitHub.
