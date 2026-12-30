@@ -1,31 +1,31 @@
 # jns (`emalinow-ctrl`)
 
-C# and .NET developer who works close to Windows: **NativeAOT**, **Win32 and Cloud Files interop**, **Windows File System Minifilters (WDK)**, and concurrency that holds up under cancellation. I also write Rust and TypeScript.
+I build Windows and .NET systems software — mostly C# on .NET 11 NativeAOT, Win32 / Cloud Files interop, and the occasional kernel minifilter when Windows gets in the way. I also write Rust and TypeScript.
 
 Certified ABSA 4th Class Power Engineer.
 
-### Featured project
+### What I'm working on
 
-**[Hydrant](https://github.com/emalinow-ctrl/hydrant)** (`v0.8.0`): a NativeAOT `.NET 11` provider for the Windows Cloud Files API (`cfapi`) that hydrates exact byte ranges on demand.
+**[Hydrant](https://github.com/emalinow-ctrl/hydrant)** (`v0.9.0`) — a NativeAOT `.NET 11` Cloud Files API (`cfapi`) provider that lets you open huge remote files (HTTP, HuggingFace, Google Drive, S3/R2, remote ZIP/TAR, and post-quantum `.hpq`) as normal Windows files and only download the exact byte ranges you touch.
 
-- **Faster than `rclone mount` on Windows 11:** `1,515 MB/s` sequential, `621 MB/s` warm random, `66 MB/s` cold random, and `77 ms` mount ready (`bytes_ok: true`, `0.656 ms` P50 inside Hydrant) using a zero-alloc keep-alive `Socket` HTTP/1.1 range client with 6-stream parallel POH read-ahead and zero external NuGet dependencies in `src/`.
-- Follows the `cldflt.sys` 4 KB and end-of-file alignment rules on every transfer, failures included, and handles partial `CANCEL_FETCH_DATA` without starving sibling readers.
-- Includes an experimental, security-hardened **Windows File System Minifilter** (`drivers/hydrantflt/hydrantflt.c`, altitude `370050` above `CldFlt`) that eliminates Microsoft `cldflt.sys` Win32 Error `327`/`379` on persistent partial placeholders (`200/200` odd-offset sync and overlapped reads byte-exact).
-- CI checks 78 struct layouts byte-for-byte against the real Windows SDK `<cfapi.h>` header and runs a 64-reader torture suite on every push.
+- Zero external NuGet packages in `src/`. Uses a custom keep-alive HTTP/1.1 streaming cursor (`RawHttpRangeClient`) alongside multiplexed HTTP/2 & HTTP/3 (QUIC), format-aware prefetching for 4K video scrubbing and Safetensors/Parquet headers, and a sparse NVMe cache with FastCDC deduplication.
+- Consistently ahead of `rclone mount` on Windows 11 in cold/warm random reads, 4K cloud video TTFF/scrubbing, RAM (`~24–33 MB`), and CPU — with every benchmark run SHA-256 verified.
+- Includes an experimental Filter Manager minifilter (`drivers/hydrantflt`, altitude `370050`) to work around a `cldflt.sys` partial-MDL alignment bug (`Win32 327`), plus CI that checks 78 struct layouts directly against the Windows SDK `<cfapi.h>` header.
 
-### Open-source contributions
+**[didithelp](https://github.com/emalinow-ctrl/didithelp)** — record a game before and after a tweak so you can actually tell if the change helped.
 
-- **OpenMouse-Project/keyboard-protocol**: [PR #66](https://github.com/OpenMouse-Project/keyboard-protocol/pull/66), merged. Logitech PRO X TKL support, tested on the real keyboard: report rate, onboard profiles and a battery-reading fix.
-- **dotnet/runtime**: [PR #139925](https://github.com/dotnet/runtime/pull/139925), in review. Single-pass UTF-16 to UTF-8 encoding in `CborWriter.WriteTextString`, 1.85x faster on short ASCII keys in my BenchmarkDotNet runs.
-- **microsoft/winget-pkgs**: [PR #520395](https://github.com/microsoft/winget-pkgs/pull/520395), validation passed. Adds `emalinow-ctrl.Hydrant` `0.8.0` portable `win-x64` manifest.
-- **MicrosoftDocs/sdk-api**: [PR #2294](https://github.com/MicrosoftDocs/sdk-api/pull/2294), in review. Documents `CF_OPERATION_PARAMETERS.ParamSize` (`CF_SIZE_OF_OP_PARAM`), fixes `CF_HYDRATION_POLICY_MODIFIER_VALIDATION_REQUIRED`, and notes `cldflt.sys` unaligned read behavior.
-- **microsoft/CsWin32**: [Issue #1903](https://github.com/microsoft/CsWin32/issues/1903). Proposal for `cfapi.h` `CF_SIZE_OF_OP_PARAM` and `CF_CALLBACK_REGISTRATION_END` projection helpers.
-- **OpenMouse-Project/Desktop**: [PR #229](https://github.com/OpenMouse-Project/Desktop/pull/229) (onboard DPI writes) and [PR #231](https://github.com/OpenMouse-Project/Desktop/pull/231) (PRO X TKL support), in review.
+### Open-source work
 
-### Stack
+- **SciSharp/LLamaSharp**: ARM64 Vulkan build & loader fixes for Windows and Linux ([PR #1531](https://github.com/SciSharp/LLamaSharp/pull/1531), [PR #1532](https://github.com/SciSharp/LLamaSharp/pull/1532), [PR #1533](https://github.com/SciSharp/LLamaSharp/pull/1533)).
+- **dotnet/runtime**: Single-pass UTF-16 to UTF-8 encoding in `CborWriter.WriteTextString` ([PR #139925](https://github.com/dotnet/runtime/pull/139925), ~1.85x faster on short ASCII keys).
+- **OpenMouse-Project**: Logitech PRO X TKL support ([keyboard-protocol #66](https://github.com/OpenMouse-Project/keyboard-protocol/pull/66), merged) plus onboard DPI and PRO X TKL support in Desktop ([#229](https://github.com/OpenMouse-Project/Desktop/pull/229), [#231](https://github.com/OpenMouse-Project/Desktop/pull/231)).
+- **MicrosoftDocs/sdk-api** & **CsWin32**: `cfapi.h` `ParamSize` / `CF_SIZE_OF_OP_PARAM` and `cldflt.sys` docs ([sdk-api #2294](https://github.com/MicrosoftDocs/sdk-api/pull/2294), [CsWin32 #1903](https://github.com/microsoft/CsWin32/issues/1903)).
+- **microsoft/winget-pkgs**: Hydrant `0.9.0` portable `win-x64` package ([PR #520395](https://github.com/microsoft/winget-pkgs/pull/520395)).
+
+### Tools & stack
 
 `C#` · `.NET 11` · `NativeAOT` · `Win32` · `WDM / Filter Manager (WDK)` · `Direct2D` · `BenchmarkDotNet` · `Rust` · `TypeScript`
 
 ---
 
-Open to junior and intermediate .NET, Windows and systems roles, remote or in New York. Reach out through GitHub.
+Open to junior and intermediate .NET, Windows, and systems roles (remote or New York). Feel free to reach out on GitHub.
