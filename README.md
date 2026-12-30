@@ -7,7 +7,6 @@ Certified ABSA 4th Class Power Engineer.
 ### Projects
 
 - **[Hydrant](https://github.com/emalinow-ctrl/hydrant)** (`v0.9.0`): a single-file NativeAOT `.NET 11` provider for the Windows Cloud Files API (`cfapi`). Mounts HTTP, HuggingFace, Google Drive, S3/R2, remote ZIP/TAR, and post-quantum `.hpq` files as normal Windows folders and downloads only the byte ranges you read. Zero external NuGet dependencies in `src/`, faster than `rclone mount` on Windows 11 in random reads, 4K video scrubbing, RAM, and CPU, with an experimental Filter Manager minifilter (`drivers/hydrantflt`) for a `cldflt.sys` alignment bug (`Win32 327`).
-- **[didithelp](https://github.com/emalinow-ctrl/didithelp)**: record a game before and after a tweak so you can actually tell whether the change helped.
 
 ### Open-source contributions
 
