@@ -1,6 +1,6 @@
 # jns (`emalinow-ctrl`)
 
-Windows and .NET developer. Mostly C# on .NET 11 NativeAOT, Win32 and Cloud Files interop, and the occasional kernel minifilter when Windows gets in the way. I also write Rust and TypeScript.
+Windows and .NET developer focused on C#, .NET 11 NativeAOT, Win32/Cloud Files interop, and Windows file system minifilters (WDK), along with Rust and TypeScript.
 
 Certified ABSA 4th Class Power Engineer.
 
